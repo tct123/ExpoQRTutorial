@@ -7,7 +7,7 @@ import {
   StatusBar,
   StyleSheet,
 } from "react-native";
-import { Overlay } from "./Overlay";
+import { Overlay } from "../../components/Overlay";
 import { useEffect, useRef } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 
