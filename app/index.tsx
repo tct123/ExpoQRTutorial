@@ -1,11 +1,10 @@
-import { View, Text, StyleSheet, SafeAreaView, Pressable } from "react-native";
+import { View, Text, StyleSheet,  Pressable } from "react-native";
 import { Link, Stack } from "expo-router";
-
 import { useCameraPermissions } from "expo-camera";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
   const [permission, requestPermission] = useCameraPermissions();
-
   const isPermissionGranted = Boolean(permission?.granted);
 
   return (

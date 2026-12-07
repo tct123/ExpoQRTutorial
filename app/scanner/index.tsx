@@ -4,12 +4,12 @@ import {
   AppState,
   Linking,
   Platform,
-  SafeAreaView,
   StatusBar,
   StyleSheet,
 } from "react-native";
 import { Overlay } from "./Overlay";
 import { useEffect, useRef } from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
   const qrLock = useRef(false);
@@ -18,7 +18,7 @@ export default function Home() {
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (nextAppState) => {
       if (
-        appState.current.match(/inactive|background/) &&
+        appState.current?.match(/inactive|background/) &&
         nextAppState === "active"
       ) {
         qrLock.current = false;
@@ -32,7 +32,7 @@ export default function Home() {
   }, []);
 
   return (
-    <SafeAreaView style={StyleSheet.absoluteFillObject}>
+    <SafeAreaView style={StyleSheet.absoluteFill}>
       <Stack.Screen
         options={{
           title: "Overview",
@@ -41,7 +41,7 @@ export default function Home() {
       />
       {Platform.OS === "android" ? <StatusBar hidden /> : null}
       <CameraView
-        style={StyleSheet.absoluteFillObject}
+        style={StyleSheet.absoluteFill}
         facing="back"
         onBarcodeScanned={({ data }) => {
           if (data && !qrLock.current) {

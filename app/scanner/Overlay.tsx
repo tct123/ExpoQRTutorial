@@ -21,7 +21,7 @@ export const Overlay = () => {
   return (
     <Canvas
       style={
-        Platform.OS === "android" ? { flex: 1 } : StyleSheet.absoluteFillObject
+        Platform.OS === "android" ? { flex: 1 } : StyleSheet.absoluteFill
       }
     >
       <DiffRect inner={inner} outer={outer} color="black" opacity={0.5} />
