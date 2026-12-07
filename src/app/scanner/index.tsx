@@ -1,5 +1,6 @@
-import { Camera, CameraView } from "expo-camera";
+import { CameraView } from "expo-camera";
 import { Stack } from "expo-router";
+import { useEffect, useRef } from "react";
 import {
   AppState,
   Linking,
@@ -7,9 +8,8 @@ import {
   StatusBar,
   StyleSheet,
 } from "react-native";
-import { Overlay } from "../../components/Overlay";
-import { useEffect, useRef } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Overlay } from "../../components/Overlay";
 
 export default function Home() {
   const qrLock = useRef(false);

@@ -1,6 +1,6 @@
-import { View, Text, StyleSheet,  Pressable } from "react-native";
-import { Link, Stack } from "expo-router";
 import { useCameraPermissions } from "expo-camera";
+import { Link, Stack } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
